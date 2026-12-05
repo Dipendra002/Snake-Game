@@ -13,9 +13,8 @@ body {
 :root {
   --bg-primary-color: #000000ec;
   --bg-fill-color: #087a2c;
-  --bg-head-color: #2441e3;
+  --bg-head-color: #24e344;
   --bg-food-color: #ed2525;
-  /* 24e344 */
   --text-primary-color: #f0f0f0;
 
   --space-xs: 4px;
