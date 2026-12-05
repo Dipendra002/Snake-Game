@@ -200,6 +200,8 @@ addEventListener("keydown", (event) => {
 
 restartButton.addEventListener("click", restartGame);
 
+// Touch Controls
+
 let touchStartX = 0;
 let touchStartY = 0;
 
