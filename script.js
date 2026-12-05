@@ -199,3 +199,41 @@ addEventListener("keydown", (event) => {
 });
 
 restartButton.addEventListener("click", restartGame);
+
+let touchStartX = 0;
+let touchStartY = 0;
+
+board.addEventListener(
+  "touchstart",
+  (event) => {
+    touchStartX = event.changedTouches[0].screenX;
+    touchStartY = event.changedTouches[0].screenY;
+  },
+  { passive: true },
+);
+
+board.addEventListener(
+  "touchend",
+  (event) => {
+    let touchEndX = event.changedTouches[0].screenX;
+    let touchEndY = event.changedTouches[0].screenY;
+
+    let diffX = touchEndX - touchStartX;
+    let diffY = touchEndY - touchStartY;
+
+    if (Math.abs(diffX) > Math.abs(diffY)) {
+      if (diffX > 30 && direction != "left") {
+        direction = "right";
+      } else if (diffX < -30 && direction != "right") {
+        direction = "left";
+      }
+    } else {
+      if (diffY > 30 && direction != "up") {
+        direction = "down";
+      } else if (diffY < -30 && direction != "down") {
+        direction = "up";
+      }
+    }
+  },
+  { passive: true },
+);
