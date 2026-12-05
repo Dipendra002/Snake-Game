@@ -208,3 +208,63 @@ section .infos {
     text-align: center;
   }
 }
+
+/* EYES ------------- */
+
+.block.head {
+  position: relative;
+}
+
+.block.head::before,
+.block.head::after {
+  content: "";
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: black;
+  border-radius: 50%;
+}
+
+/* Facing right */
+.block.head[data-direction="right"]::before {
+  right: 5px;
+  top: 5px;
+}
+
+.block.head[data-direction="right"]::after {
+  right: 5px;
+  bottom: 5px;
+}
+
+/* Facing left */
+.block.head[data-direction="left"]::before {
+  left: 5px;
+  top: 5px;
+}
+
+.block.head[data-direction="left"]::after {
+  left: 5px;
+  bottom: 5px;
+}
+
+/* Facing up */
+.block.head[data-direction="up"]::before {
+  top: 5px;
+  left: 5px;
+}
+
+.block.head[data-direction="up"]::after {
+  top: 5px;
+  right: 5px;
+}
+
+/* Facing down */
+.block.head[data-direction="down"]::before {
+  bottom: 5px;
+  left: 5px;
+}
+
+.block.head[data-direction="down"]::after {
+  bottom: 5px;
+  right: 5px;
+}

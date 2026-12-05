@@ -132,6 +132,10 @@ function render() {
     blocks[`${segment.x}-${segment.y}`].classList.add("fill");
   });
   blocks[`${snake[0].x}-${snake[0].y}`].classList.add("head");
+  blocks[`${snake[0].x}-${snake[0].y}`].setAttribute(
+    "data-direction",
+    direction,
+  );
 }
 
 function restartGame() {
