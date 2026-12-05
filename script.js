@@ -206,32 +206,40 @@ let touchStartY = 0;
 board.addEventListener(
   "touchstart",
   (event) => {
-    touchStartX = event.changedTouches[0].screenX;
-    touchStartY = event.changedTouches[0].screenY;
+    touchStartX = event.touches[0].clientX;
+    touchStartY = event.touches[0].clientY;
   },
   { passive: true },
 );
 
 board.addEventListener(
-  "touchend",
+  "touchmove",
   (event) => {
-    let touchEndX = event.changedTouches[0].screenX;
-    let touchEndY = event.changedTouches[0].screenY;
+    let touchEndX = event.touches[0].clientX;
+    let touchEndY = event.touches[0].clientY;
 
     let diffX = touchEndX - touchStartX;
     let diffY = touchEndY - touchStartY;
 
     if (Math.abs(diffX) > Math.abs(diffY)) {
-      if (diffX > 30 && direction != "left") {
+      if (diffX > 20 && direction != "left") {
         direction = "right";
-      } else if (diffX < -30 && direction != "right") {
+        touchStartX = touchEndX;
+        touchStartY = touchEndY;
+      } else if (diffX < -20 && direction != "right") {
         direction = "left";
+        touchStartX = touchEndX;
+        touchStartY = touchEndY;
       }
     } else {
-      if (diffY > 30 && direction != "up") {
+      if (diffY > 20 && direction != "up") {
         direction = "down";
-      } else if (diffY < -30 && direction != "down") {
+        touchStartX = touchEndX;
+        touchStartY = touchEndY;
+      } else if (diffY < -20 && direction != "down") {
         direction = "up";
+        touchStartX = touchEndX;
+        touchStartY = touchEndY;
       }
     }
   },
